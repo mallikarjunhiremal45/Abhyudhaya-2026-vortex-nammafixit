@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Namma Fixit – My Area, My Problem</title>
+<style>
+:root{--bg:#070d1a;--card:#0f1b33;--line:#f5a623;--line2:#2b4a7f;--tx:#e8eefc;--mu:#8fa3c8;--ok:#2ecc71;--warn:#f5a623;--bad:#ff5d5d;--blue:#4da3ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:radial-gradient(1200px 600px at 80% -10%,#16315e 0,transparent 60%),var(--bg);color:var(--tx);line-height:1.5}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:20px;padding:12px 5%;background:#070d1acc;backdrop-filter:blur(10px);border-bottom:2px solid var(--line2)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
+.logo i{width:34px;height:34px;border-radius:9px;background:var(--line);color:#000;display:grid;place-items:center;font-style:normal}
+nav{display:flex;gap:18px;flex:1;margin-left:20px}
+nav a{color:var(--mu);font-weight:600}nav a:hover{color:#fff}
+.btn{border:2px solid var(--line);background:transparent;color:var(--line);padding:9px 16px;border-radius:10px;font-weight:700;cursor:pointer;font-size:14px}
+.btn.fill{background:var(--line);color:#000}.btn:hover{filter:brightness(1.15)}
+.btn.sm{padding:5px 10px;font-size:12px;border-color:var(--line2);color:var(--tx)}
+.hero{padding:70px 5% 40px;text-align:center}
+.hero h1{font-size:clamp(32px,6vw,60px);line-height:1.1}
+.hero h1 span{background:linear-gradient(90deg,var(--line),#ff7a59);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:16px auto;color:var(--mu);font-size:18px}
+.hero .cta{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;padding:10px 5% 30px}
+.stat{border:2px solid var(--line2);border-radius:16px;padding:20px;background:var(--card);text-align:center}
+.stat b{display:block;font-size:34px;color:var(--line)}.stat span{color:var(--mu);font-size:14px}
+section{padding:30px 5%}
+h2{font-size:30px;margin-bottom:6px}.sub{color:var(--mu);margin-bottom:20px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:7px 14px;border-radius:99px;border:2px solid var(--line2);background:none;color:var(--mu);cursor:pointer;font-weight:600}
+.chip.on{border-color:var(--line);color:var(--line);background:#f5a62318}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{border:2px solid var(--line2);border-radius:18px;overflow:hidden;background:var(--card);transition:.25s}
+.card:hover{border-color:var(--line);transform:translateY(-4px);box-shadow:0 14px 30px #0008}
+.img{height:170px;position:relative;border-bottom:2px solid var(--line2);background-size:cover;background-position:center}
+.img .loc{position:absolute;left:10px;bottom:10px;background:#000a;padding:3px 10px;border-radius:99px;font-size:12px}
+.body{padding:14px}
+.tag{display:inline-block;font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--line2);background:#16315e;margin-bottom:8px}
+.body h3{font-size:17px;margin-bottom:12px}
+.steps{display:flex;gap:4px;margin:10px 0}
+.steps i{flex:1;height:6px;border-radius:9px;background:#22345a}
+.steps i.on{background:var(--ok)}.steps i.cur{background:var(--warn)}
+.status{font-size:13px;font-weight:700}
+.foot{display:flex;justify-content:space-between;align-items:center;color:var(--mu);font-size:13px;margin-top:10px;gap:6px}
+#map{border:2px solid var(--line);border-radius:18px;overflow:hidden;background:#0a1a33;position:relative}
+#map svg{width:100%;display:block}
+.pin{cursor:pointer}.pin:hover{filter:brightness(1.4)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.how div{border:2px dashed var(--line2);border-radius:16px;padding:20px}.how b{font-size:28px;color:var(--line)}
+.modal{position:fixed;inset:0;background:#000b;display:none;place-items:center;z-index:50;padding:16px}
+.modal.open{display:grid}
+.box{width:min(520px,100%);max-height:92vh;overflow:auto;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px}
+.box h3{margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:2px solid var(--line2);background:#0a1426;color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--line)}
+.row{display:flex;gap:10px;margin-top:16px;justify-content:flex-end}
+#officerBar{display:none;margin:0 5% 10px;padding:10px 14px;border:2px solid var(--ok);border-radius:12px;color:var(--ok);font-weight:600}
+footer{padding:30px 5%;text-align:center;color:var(--mu);border-top:2px solid var(--line2);margin-top:30px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ok);color:#000;padding:10px 18px;border-radius:10px;font-weight:700;display:none;z-index:99}
+@media(max-width:700px){nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top"><i>⚡</i> NAMMA FIXIT <small style="color:var(--line)">ನಮ್ಮ</small></a>
+  <nav><a href="#feed">Issue Feed</a><a href="#mapSec">Map</a><a href="#statsSec">Stats</a><a href="#how">How it works</a></nav>
+  <button class="btn fill" onclick="openReport()">🔧 Report an Issue</button>
+  <button class="btn" id="loginBtn" onclick="toggleOfficer()">Officer Sign in</button>
+</header>
+<div id="officerBar">👮 Officer mode ON – use the status buttons on each card to update progress.</div>
+
+<div class="hero" id="top">
+  <h1>My Area. <span>My Problem.</span><br>Reported. Tracked. Fixed.</h1>
+  <p>A pothole, a broken streetlight, a garbage pile – everyone sees it, no one reports it. Report in 30 seconds and watch it move from <b>Reported</b> to <b>Fixed</b>, publicly.</p>
+  <div class="cta"><button class="btn fill" onclick="openReport()">Report now</button><a class="btn" href="#feed">See live issues</a></div>
+</div>
+
+<div class="stats" id="statsSec"></div>
+
+<section id="feed">
+  <h2>Fresh off the streets</h2><p class="sub">Citizen reports from across Bengaluru. Upvote to push it up the queue.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="mapSec">
+  <h2>Issue Map</h2><p class="sub">Every dot is a live report. Orange = open, green = fixed. Click a dot.</p>
+  <div id="map"></div>
+</section>
+
+<section id="how"><h2>How it works</h2><p class="sub">Closing the loop between citizens and BBMP.</p>
+  <div class="how">
+    <div><b>1</b><h3>Spot</h3>Snap a photo of the pothole, light or garbage.</div>
+    <div><b>2</b><h3>Report</h3>Pick your ward, add a line, submit. No sign up.</div>
+    <div><b>3</b><h3>Escalate</h3>Neighbours upvote; top issues rise to officers.</div>
+    <div><b>4</b><h3>Verify</h3>Status is public: Reported → Acknowledged → In progress → Fixed.</div>
+  </div>
+</section>
+
+<footer>Made in Bengaluru for the “My Area; My Problem” hackathon 🧡 · Namma Fixit</footer>
+
+<div class="modal" id="modal"><div class="box">
+  <h3>Report an issue</h3>
+  <label>Category</label>
+  <select id="fCat"><option>Pothole & Crater</option><option>Broken Streetlight</option><option>Garbage Blackspot</option></select>
+  <label>Title</label><input id="fTitle" placeholder="e.g. Missing manhole cover near the market">
+  <label>Area / Ward</label>
+  <select id="fArea"></select>
+  <label>Photo (optional)</label><input type="file" id="fPhoto" accept="image/*">
+  <div class="row"><button class="btn" onclick="closeReport()">Cancel</button><button class="btn fill" onclick="submitIssue()">Submit</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const AREAS={ "Yelahanka (Ward 4)":[200,50],"Hebbal (Ward 21)":[270,110],"Malleshwaram (Ward 45)":[170,150],"Indiranagar (Ward 80)":[330,200],"Jayanagar (Ward 168)":[210,290],"BTM Layout (Ward 176)":[260,340],"HSR Layout (Ward 174)":[330,330],"Whitefield (Ward 84)":[450,160]};
+const CATS={"Pothole & Crater":{ic:"⚠",c1:"#3a3a3a",c2:"#111"},"Broken Streetlight":{ic:"💡",c1:"#1d2b53",c2:"#05070f"},"Garbage Blackspot":{ic:"🗑",c1:"#2b3a1d",c2:"#0b0f05"}};
+const STAGES=["Reported","Acknowledged","In progress","Fixed"];
+// Illustrations drawn as inline SVG so no image files are needed. To use real photos: set issue.photo to a file path like "img/pothole.jpg".
+function art(cat){
+  const a={
+  "Pothole & Crater":`<rect width="400" height="170" fill="#2a2a2e"/><rect y="110" width="400" height="60" fill="#1c1c1f"/><ellipse cx="200" cy="105" rx="110" ry="34" fill="#0b0b0c" stroke="#555" stroke-width="5"/><ellipse cx="200" cy="100" rx="80" ry="22" fill="#000"/><g stroke="#444" stroke-width="2" fill="none"><path d="M40 60l40 25 20-10M320 40l30 30 30-5M60 140l50-15"/></g><rect x="20" y="18" width="14" height="40" fill="#f5a623"/><rect x="14" y="14" width="26" height="8" fill="#ff5d5d"/>`,
+  "Broken Streetlight":`<rect width="400" height="170" fill="#0a1228"/><circle cx="60" cy="30" r="2" fill="#fff"/><circle cx="330" cy="20" r="2" fill="#fff"/><circle cx="250" cy="50" r="1.5" fill="#fff"/><rect y="140" width="400" height="30" fill="#14161c"/><rect x="195" y="30" width="10" height="115" fill="#555"/><path d="M200 32q40-20 70 0" stroke="#666" stroke-width="8" fill="none"/><rect x="255" y="28" width="30" height="12" rx="4" fill="#2a2a2a"/><path d="M275 40l-6 18 8-6 4 14" stroke="#f5a623" stroke-width="2" fill="none"/>`,
+  "Garbage Blackspot":`<rect width="400" height="170" fill="#1b2230"/><rect y="130" width="400" height="40" fill="#14161c"/><g fill="#0a0a0a" stroke="#333" stroke-width="2"><ellipse cx="130" cy="120" rx="50" ry="36"/><ellipse cx="210" cy="110" rx="56" ry="44"/><ellipse cx="290" cy="124" rx="44" ry="32"/><ellipse cx="170" cy="90" rx="34" ry="28"/></g><ellipse cx="240" cy="132" rx="22" ry="12" fill="#2f7dd1"/>`};
+  return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 170' preserveAspectRatio='xMidYMid slice'>${a[cat]}</svg>`);
+}
+const h=3600e3;
+const seed=[
+ {id:1,cat:"Pothole & Crater",title:"Missing manhole cover on the main road near the market",area:"Yelahanka (Ward 4)",votes:6,stage:0,t:Date.now()-16*h},
+ {id:2,cat:"Pothole & Crater",title:"Pothole swarm after last night's rain near the lake road",area:"BTM Layout (Ward 176)",votes:12,stage:1,t:Date.now()-24*h},
+ {id:3,cat:"Garbage Blackspot",title:"Three weeks of uncleared garbage piling up at the corner",area:"HSR Layout (Ward 174)",votes:47,stage:2,t:Date.now()-72*h},
+ {id:4,cat:"Broken Streetlight",title:"Streetlight dead for 10 days, lane is pitch dark at night",area:"Jayanagar (Ward 168)",votes:31,stage:1,t:Date.now()-240*h},
+ {id:5,cat:"Pothole & Crater",title:"Huge crater near the bus stop, two-wheelers skidding",area:"Hebbal (Ward 21)",votes:58,stage:3,t:Date.now()-300*h},
+ {id:6,cat:"Garbage Blackspot",title:"Garbage dumped on the footpath beside the park",area:"Indiranagar (Ward 80)",votes:19,stage:0,t:Date.now()-30*h},
+ {id:7,cat:"Broken Streetlight",title:"Flickering lights on the main road, unsafe for women",area:"Malleshwaram (Ward 45)",votes:22,stage:3,t:Date.now()-400*h},
+ {id:8,cat:"Pothole & Crater",title:"Road caved in near the tech park gate",area:"Whitefield (Ward 84)",votes:40,stage:2,t:Date.now()-120*h}
+];
+let issues=JSON.parse(localStorage.getItem("nf_issues")||"null")||seed,filter="All",officer=false,photoData=null;
+const save=()=>localStorage.setItem("nf_issues",JSON.stringify(issues));
+const ago=t=>{const m=(Date.now()-t)/6e4;return m<60?Math.max(1,~~m)+" min ago":m<1440?"about "+~~(m/60)+" hours ago":~~(m/1440)+" days ago"};
+const $=id=>document.getElementById(id);
+
+function render(){
+  $("filters").innerHTML=["All",...Object.keys(CATS)].map(c=>`<button class="chip ${c==filter?"on":""}" onclick="filter='${c}';render()">${c}</button>`).join("");
+  const list=issues.filter(i=>filter=="All"||i.cat==filter).sort((a,b)=>b.t-a.t);
+  $("grid").innerHTML=list.map(i=>`<div class="card"><div class="img" style="background-image:url('${i.photo||art(i.cat)}')"><span class="loc">📍 ${i.area}</span></div>
+   <div class="body"><span class="tag">${CATS[i.cat].ic} ${i.cat}</span><h3>${i.title}</h3>
+   <div class="steps">${STAGES.map((s,k)=>`<i class="${k<i.stage||i.stage==3?"on":k==i.stage?"cur":""}"></i>`).join("")}</div>
+   <div class="status" style="color:${i.stage==3?"var(--ok)":"var(--warn)"}">${i.stage==3?"✅ ":""}${STAGES[i.stage]}</div>
+   <div class="foot"><button class="btn sm" onclick="vote(${i.id})">👍 ${i.votes}</button><span>${ago(i.t)}</span></div>
+   ${officer&&i.stage<3?`<div class="row" style="margin-top:10px;justify-content:flex-start"><button class="btn sm" onclick="advance(${i.id})">Mark: ${STAGES[i.stage+1]} ➜</button></div>`:""}
+   </div></div>`).join("")||"<p class='sub'>No issues here yet.</p>";
+  const fixed=issues.filter(i=>i.stage==3).length;
+  $("statsSec").innerHTML=[[issues.length,"Issues reported"],[fixed,"Fixed"],[issues.length-fixed,"Still open"],[Math.round(fixed/issues.length*100||0)+"%","Resolution rate"],[issues.reduce((s,i)=>s+i.votes,0),"Citizen upvotes"]].map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("");
+  drawMap();
+}
+function drawMap(){
+  const pins=issues.map((i,k)=>{const p=AREAS[i.area]||[250,200];const x=p[0]+(k*17%30)-15,y=p[1]+(k*29%30)-15;
+   return `<g class="pin" onclick="toast('${i.title.replace(/'/g," ")} – ${STAGES[i.stage]}")"><circle cx="${x}" cy="${y}" r="${8+Math.min(i.votes/10,6)}" fill="${i.stage==3?"#2ecc71":"#f5a623"}" opacity=".35"/><circle cx="${x}" cy="${y}" r="6" fill="${i.stage==3?"#2ecc71":"#f5a623"}" stroke="#fff" stroke-width="2"/></g>`}).join("");
+  const labels=Object.entries(AREAS).map(([n,p])=>`<text x="${p[0]+14}" y="${p[1]+34}" fill="#8fa3c8" font-size="11">${n.split(" (")[0]}</text>`).join("");
+  $("map").innerHTML=`<svg viewBox="0 0 560 400"><defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#15305a" stroke-width="1"/></pattern></defs><rect width="560" height="400" fill="url(#g)"/>
+  <path d="M0 250Q150 200 280 230T560 180" stroke="#1d4f91" stroke-width="10" fill="none" opacity=".5"/><path d="M280 0V400M0 120H560M120 0L440 400" stroke="#254a80" stroke-width="3" opacity=".6"/>${labels}${pins}</svg>`;
+}
+function vote(id){const i=issues.find(x=>x.id==id);i.votes++;save();render()}
+function advance(id){const i=issues.find(x=>x.id==id);i.stage++;save();render();toast("Status updated: "+STAGES[i.stage])}
+function toggleOfficer(){officer=!officer;$("officerBar").style.display=officer?"block":"none";$("loginBtn").textContent=officer?"Sign out":"Officer Sign in";render()}
+function openReport(){$("modal").classList.add("open")}
+function closeReport(){$("modal").classList.remove("open")}
+function submitIssue(){
+  const t=$("fTitle").value.trim();if(!t){toast("Please add a title");return}
+  issues.push({id:Date.now(),cat:$("fCat").value,title:t,area:$("fArea").value,votes:1,stage:0,t:Date.now(),photo:photoData});
+  save();photoData=null;$("fTitle").value="";$("fPhoto").value="";closeReport();render();toast("Reported! Track it in the feed.");location.hash="feed";
+}
+$("fPhoto").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>photoData=r.result;r.readAsDataURL(f)};
+$("fArea").innerHTML=Object.keys(AREAS).map(a=>`<option>${a}</option>`).join("");
+function toast(m){const e=$("toast");e.textContent=m;e.style.display="block";clearTimeout(e.t);e.t=setTimeout(()=>e.style.display="none",2600)}
+render();
+</script>
+</body>
+</html>
